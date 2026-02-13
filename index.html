@@ -1,0 +1,215 @@
+<!doctype html>
+<html>
+  <head>
+    <title>OOP & UML Quiz</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: #f4f4f4;
+        padding: 20px;
+      }
+      .question {
+        background: white;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+      }
+      .correct {
+        color: green;
+        font-weight: bold;
+      }
+      .wrong {
+        color: red;
+        font-weight: bold;
+      }
+      button {
+        margin: 5px 0;
+        padding: 5px 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>OOP & UML Interactive Quiz</h2>
+    <div id="quiz"></div>
+    <h3 id="score"></h3>
+
+    <script>
+      const questions = [
+        {
+          q: "1. A class is:",
+          options: [
+            "A real object",
+            "A blueprint/template",
+            "A variable",
+            "A method",
+          ],
+          answer: 1,
+        },
+        {
+          q: "2. An object is:",
+          options: [
+            "Instance of a class",
+            "Programming language",
+            "Diagram",
+            "Data type only",
+          ],
+          answer: 0,
+        },
+        {
+          q: "3. Encapsulation is mainly used to:",
+          options: [
+            "Increase memory",
+            "Hide implementation details",
+            "Duplicate code",
+            "Remove methods",
+          ],
+          answer: 1,
+        },
+        {
+          q: "4. Inheritance provides:",
+          options: [
+            "Code reusability",
+            "Data hiding only",
+            "Compilation",
+            "Hardware support",
+          ],
+          answer: 0,
+        },
+        {
+          q: "5. Polymorphism means:",
+          options: [
+            "One behavior only",
+            "Many forms of behavior",
+            "One variable",
+            "One object",
+          ],
+          answer: 1,
+        },
+        {
+          q: "6. Method overloading happens at:",
+          options: ["Runtime", "Compile time", "Linking", "Execution end"],
+          answer: 1,
+        },
+        {
+          q: "7. Method overriding happens at:",
+          options: ["Compile time", "Runtime", "Preprocessing", "Design phase"],
+          answer: 1,
+        },
+        {
+          q: "8. Private access modifier means:",
+          options: [
+            "Accessible everywhere",
+            "Accessible in same class only",
+            "Accessible in subclass",
+            "Accessible in package",
+          ],
+          answer: 1,
+        },
+        {
+          q: "9. Use Case Diagram shows:",
+          options: [
+            "Class structure",
+            "Actors & interactions",
+            "Hardware",
+            "States only",
+          ],
+          answer: 1,
+        },
+        {
+          q: "10. Sequence Diagram focuses on:",
+          options: [
+            "Static structure",
+            "Time ordering of messages",
+            "Physical design",
+            "Attributes",
+          ],
+          answer: 1,
+        },
+        {
+          q: "11. State Diagram shows:",
+          options: [
+            "States & transitions",
+            "Class attributes",
+            "Memory layout",
+            "Operators",
+          ],
+          answer: 0,
+        },
+        {
+          q: "12. Static binding is related to:",
+          options: [
+            "Overriding",
+            "Overloading",
+            "Polymorphism runtime",
+            "Inheritance only",
+          ],
+          answer: 1,
+        },
+        {
+          q: "13. Dynamic binding is:",
+          options: [
+            "Compile time decision",
+            "Runtime decision",
+            "Hardware binding",
+            "UML rule",
+          ],
+          answer: 1,
+        },
+        {
+          q: "14. Abstraction means:",
+          options: [
+            "Showing all details",
+            "Showing essential features only",
+            "Removing class",
+            "Copying code",
+          ],
+          answer: 1,
+        },
+        {
+          q: "15. UML stands for:",
+          options: [
+            "Unified Modeling Language",
+            "Universal Machine Logic",
+            "User Model Layer",
+            "Unified Method Logic",
+          ],
+          answer: 0,
+        },
+      ];
+
+      let score = 0;
+      const quizDiv = document.getElementById("quiz");
+
+      questions.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "question";
+        div.innerHTML = `<h4>${item.q}</h4>`;
+
+        item.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.innerText = opt;
+          btn.onclick = function () {
+            if (i === item.answer) {
+              btn.className = "correct";
+              btn.innerText += " ✓ Correct";
+              score++;
+            } else {
+              btn.className = "wrong";
+              btn.innerText += " ✗ Wrong";
+            }
+            Array.from(div.getElementsByTagName("button")).forEach(
+              (b) => (b.disabled = true),
+            );
+
+            document.getElementById("score").innerText =
+              "Current Score: " + score + " / " + questions.length;
+          };
+          div.appendChild(btn);
+          div.appendChild(document.createElement("br"));
+        });
+
+        quizDiv.appendChild(div);
+      });
+    </script>
+  </body>
+</html>
